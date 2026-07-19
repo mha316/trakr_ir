@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trakr | هر مسیر، یک ردپای سودآور</title>
+<!-- Material Symbols -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Montserrat for English/Brand, Vazirmatn for Persian -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Vazirmatn:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-container": "#f0eded",
+                "surface-variant": "#e5e2e1",
+                "on-tertiary-container": "#d6dbea",
+                "on-surface": "#1c1b1b",
+                "secondary-container": "#dcdddd",
+                "on-surface-variant": "#444656",
+                "on-secondary-fixed-variant": "#454747",
+                "on-background": "#1c1b1b",
+                "on-tertiary": "#ffffff",
+                "on-secondary-container": "#5f6161",
+                "tertiary-fixed-dim": "#c1c6d6",
+                "surface-dim": "#dcd9d9",
+                "surface-container-low": "#f6f3f2",
+                "on-primary-container": "#d5d9ff",
+                "on-error-container": "#93000a",
+                "inverse-primary": "#bac3ff",
+                "outline-variant": "#c4c5d9",
+                "primary-fixed": "#dee1ff",
+                "secondary-fixed-dim": "#c6c6c7",
+                "surface-bright": "#fcf9f8",
+                "on-secondary": "#ffffff",
+                "surface-container-highest": "#e5e2e1",
+                "on-primary": "#ffffff",
+                "on-secondary-fixed": "#1a1c1c",
+                "surface": "#fcf9f8",
+                "on-primary-fixed": "#001159",
+                "primary-fixed-dim": "#bac3ff",
+                "on-error": "#ffffff",
+                "outline": "#747688",
+                "error-container": "#ffdad6",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-high": "#eae7e7",
+                "surface-tint": "#1a48f2",
+                "secondary": "#5d5f5f",
+                "tertiary-fixed": "#dde2f2",
+                "tertiary-container": "#5a606d",
+                "tertiary": "#434855",
+                "primary": "#1e4af4",
+                "on-tertiary-fixed": "#161c27",
+                "secondary-fixed": "#e2e2e2",
+                "inverse-surface": "#313030",
+                "on-tertiary-fixed-variant": "#414753",
+                "on-primary-fixed-variant": "#0031c5",
+                "error": "#ba1a1a",
+                "inverse-on-surface": "#f3f0ef",
+                "primary-container": "#1e4af4",
+                "background": "#fcf9f8"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "unit": "4px",
+                "margin-desktop": "40px",
+                "container-max": "1280px"
+            },
+            "fontFamily": {
+                "sans": ["Vazirmatn", "ui-sans-serif", "system-ui"],
+                "montserrat": ["Montserrat", "sans-serif"],
+                "h2-mobile": ["Montserrat"],
+                "h2-desktop": ["Montserrat"],
+                "label-sm": ["Montserrat"],
+                "body-lg": ["Montserrat"],
+                "h1-mobile": ["Montserrat"],
+                "h3": ["Montserrat"],
+                "h1-desktop": ["Montserrat"],
+                "body-md": ["Montserrat"]
+            },
+            "fontSize": {
+                "h2-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                "h2-desktop": ["36px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                "label-sm": ["14px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "h1-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                "h1-desktop": ["48px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .english-font { font-family: 'Montserrat', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fcf9f8; }
+        ::-webkit-scrollbar-thumb { background: #1e4af4; border-radius: 4px; }
+        
+        .hero-split-side {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @media (min-width: 768px) {
+            .hero-split-side:hover { width: 55%; }
+            .hero-split-side:hover ~ .hero-split-side { width: 45%; }
+            .hero-split-container:has(.hero-side-brands:hover) .hero-side-drivers { width: 45%; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary/20 selection:text-primary">
+<!-- Header -->
+<header class="backdrop-blur-md border-b border-white/10 sticky top-0 z-50 transition-colors duration-300 bg-primary">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-container-max mx-auto relative">
+<!-- Mobile Toggle (Right in RTL) -->
+<button class="md:hidden p-2 text-white" onclick="toggleMobileMenu()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Navigation Links (Right Side in RTL) -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="relative font-medium text-white/80 hover:text-white hover:font-semibold transition-all duration-200 after:absolute after:right-0 after:-bottom-1 after:h-0.5 after:w-0 after:bg-white after:transition-all after:duration-300 hover:after:w-full" href="#how-it-works">چطور کار می‌کند</a>
+<a class="relative font-medium text-white/80 hover:text-white hover:font-semibold transition-all duration-200 after:absolute after:right-0 after:-bottom-1 after:h-0.5 after:w-0 after:bg-white after:transition-all after:duration-300 hover:after:w-full" href="#benefits">مزایا</a>
+<a class="relative font-medium text-white/80 hover:text-white hover:font-semibold transition-all duration-200 after:absolute after:right-0 after:-bottom-1 after:h-0.5 after:w-0 after:bg-white after:transition-all after:duration-300 hover:after:w-full" href="#faq">سوالات</a>
+<!-- class="font-medium hover:text-white transition-colors text-white" -->
+</nav>
+<!-- Centered Logo (Text Wordmark Removed) -->
+<div class="absolute left-4 translate-x-0 md:left-1/2 md:-translate-x-1/2 flex items-center gap-2">
+<img alt="Trakr Logo" class="h-10 w-auto object-contain brightness-0 invert max-md:self-start" id="trakr-logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOX2OGpQes9wYyF2EFw9Dr4Vz5xSGnP1vpCxOUFYrPDmZNdAj2eHk3EWzgMpYpx-Z0Aztghs15nQlpvJJW638jCGzgznskOrZvZZIj37Om7wPfuKtL0c_YSkHpLXz3TT3GzY4FzLJo0P2dZrJ0uFT2Af9MzSmVBDyNEZcNaS1Zp5IQ0x4HEDsxPp6AfTPa-ylHJtAq0xkji2DAlHqnsLqwU559bO8LrPiwDzQG2jC8Mwpu47QV2OlzLhmevX54SBTIoEvnqVWpaUEy">
+</div>
+<!-- CTA (Left Side in RTL) -->
+<div class="flex items-center gap-4">
+<button class="hidden md:block px-6 py-2 bg-white text-primary rounded-lg font-bold hover:bg-surface-container-low transition-all border border-white/20">ورود | ثبت‌نام</button>
+</div>
+</div>
+</header>
+<!-- Mobile Sidebar -->
+<div class="fixed inset-0 bg-black/50 z-[59] opacity-0 pointer-events-none transition-opacity duration-300" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<aside class="fixed right-0 top-0 h-full w-72 z-[60] bg-surface shadow-2xl transform translate-x-full transition-transform duration-300" id="mobile-menu">
+<div class="flex flex-col h-full p-6">
+<div class="flex items-center justify-between border-b border-outline-variant pb-6 mb-6">
+<div class="flex items-center gap-2">
+<img alt="Trakr Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOX2OGpQes9wYyF2EFw9Dr4Vz5xSGnP1vpCxOUFYrPDmZNdAj2eHk3EWzgMpYpx-Z0Aztghs15nQlpvJJW638jCGzgznskOrZvZZIj37Om7wPfuKtL0c_YSkHpLXz3TT3GzY4FzLJo0P2dZrJ0uFT2Af9MzSmVBDyNEZcNaS1Zp5IQ0x4HEDsxPp6AfTPa-ylHJtAq0xkji2DAlHqnsLqwU559bO8LrPiwDzQG2jC8Mwpu47QV2OlzLhmevX54SBTIoEvnqVWpaUEy"/>
+<span class="english-font font-black text-xl text-primary" style="display: flex; align-items: center; justify-content: center;">Trakr</span>
+</div>
+<button class="p-2" onclick="toggleMobileMenu()">
+<span class="material-symbols-outlined text-on-surface-variant">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-4">
+<a class="flex items-center gap-3 p-4 bg-primary-container/10 text-primary rounded-xl font-bold" href="#">
+<span class="material-symbols-outlined">home</span> خانه
+            </a>
+<a class="flex items-center gap-3 p-4 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-colors" href="#how-it-works">
+<span class="material-symbols-outlined">info</span> چطور کار می‌کند
+            </a>
+<a class="flex items-center gap-3 p-4 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-colors" href="#benefits">
+<span class="material-symbols-outlined">star</span> مزایا
+            </a>
+<a class="flex items-center gap-3 p-4 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-colors" href="#faq">
+<span class="material-symbols-outlined">quiz</span> سوالات متداول
+            </a>
+</nav>
+<div class="mt-auto">
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-bold">شروع کنید</button>
+</div>
+</div>
+</aside>
+<main>
+<!-- Dual-Focus Hero Section -->
+<section class="hero-split-container relative min-h-[85vh] flex flex-col md:flex-row overflow-hidden border-b border-outline-variant bg-surface">
+<!-- Left Side: Drivers -->
+<div class="hero-split-side hero-side-drivers w-full md:w-1/2 relative group overflow-hidden flex items-center justify-center p-8 md:p-20 z-10">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center brightness-[0.4] transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCmfCfyTi5pNCYoWu7adeYSjbH3_q43zCVzU4sMiNOII6mX8D9uFXsqN0DxpghPjd-3Dqj2nkOQuqPwMjDnCo8fjOGRCyFxX6A7dGK2_7vfJ9sgo3f6wch11wTa8JnmR1mcRIGzopHMfG9sq4X0aSdU6ZvtbArnVjmYFuHTc1Y9Je8D53rp3TgV0of3gcZy-DzEQc3y_h9Z30J7mKLBz8tcsgN_ndWgxGwFEYYUL_M-GP18-QLzWx4b0XAr3sY3E5d0KhdzG-HlmArh')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/40 to-transparent"></div>
+</div>
+<div class="relative z-10 text-center md:text-right w-full max-w-xl">
+<span class="inline-block px-4 py-1 bg-primary text-on-primary rounded-full text-sm font-bold mb-6">برای رانندگان</span>
+<h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">درآمد بیشتر با هر کیلومتر رانندگی</h1>
+<p class="text-white/80 text-lg md:text-xl mb-10 leading-relaxed">با تبدیل خودروی خود به یک بیلبورد متحرک، در حین انجام مسیرهای روزمره خود درآمد کسب کنید. هوشمند، ساده و سودآور.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+<button class="px-8 py-4 bg-white text-primary font-bold rounded-xl shadow-xl hover:bg-primary hover:text-white transition-all transform hover:-translate-y-1">ثبت‌نام به عنوان راننده</button>
+</div>
+</div>
+</div>
+<!-- Right Side: Brands -->
+<div class="hero-split-side hero-side-brands w-full md:w-1/2 relative group overflow-hidden flex items-center justify-center p-8 md:p-20 bg-primary/5">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center brightness-[0.4] md:brightness-100 opacity-30 transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBLGAe-Km-qnMNbDkl-iOGYNHaEwe_PojXQMEWAYz8Ox09qGfazRuZg0rVdJatt-lPxDim1AWzWtVQyaGjAtOYbJOY1dXH_7Q0er-6fpTosSAlamHJuxZGMLh2k7W01gr4ZoO9SJrZyeYUPT448MkqZjD7p_CqU5wxHKRUEQtMzEvK5hMBpic1dWJG6gbjEuBqHQupl1I052Hy0wPaZ4Il3vYLY4uq_vvU18WLOg8WWm0_zy5zYkXe-Nw17BhXEDUHQHf5UgBSYHdwn')"></div>
+</div>
+<div class="relative z-10 text-center md:text-right w-full max-w-xl">
+<span class="inline-block px-4 py-1 bg-on-surface text-white rounded-full text-sm font-bold mb-6">برای برندها و آژانس‌ها</span>
+<h2 class="text-4xl md:text-6xl font-black text-on-surface mb-6 leading-tight">تبلیغات محیطی با دقت ردیابی GPS</h2>
+<p class="text-on-surface-variant text-lg md:text-xl mb-10 leading-relaxed">کمپین‌های خود را با دقت بی‌سابقه مدیریت کنید. دقیقا بدانید تبلیغ شما در چه ساعاتی و در کدام محله‌ها دیده شده است.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+<button class="px-8 py-4 bg-primary text-white font-bold rounded-xl shadow-xl hover:bg-on-surface transition-all transform hover:-translate-y-1">شروع کمپین تبلیغاتی</button>
+<button class="px-8 py-4 border-2 border-primary/20 text-primary font-bold rounded-xl hover:bg-primary/5 transition-all">مشاهده دمو پنل</button>
+</div>
+</div>
+</div>
+<!-- Central Floating Slogan (Desktop) -->
+<!-- <div class="hidden lg:flex absolute bottom-12 left-1/2 -translate-x-1/2 z-20 flex-col items-center">
+<div class="bg-white/90 backdrop-blur-md px-10 py-5 rounded-2xl border border-outline-variant shadow-2xl">
+<p class="text-2xl font-black text-primary text-center">هر مسیر، یک ردپای سودآور</p>
+</div> -->
+</div>
+</section>
+<!-- How It Works (Bento Grid) -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="how-it-works">
+<div class="text-center mb-16">
+<h2 class="text-3xl md:text-4xl font-black text-on-surface mb-4">ترکر چگونه کار می‌کند؟</h2>
+<div class="w-20 h-1.5 bg-primary mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Step 1 -->
+<div class="md:col-span-7 bg-surface-container-low p-10 rounded-[2rem] border border-outline-variant group hover:border-primary transition-colors">
+<div class="flex flex-col md:flex-row gap-8 items-start">
+<div class="w-16 h-16 bg-primary text-on-primary rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined text-3xl">app_registration</span>
+</div>
+<div>
+<h3 class="text-2xl font-bold text-on-surface mb-4">۱. ثبت‌نام و انتخاب کمپین</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed">رانندگان از طریق اپلیکیشن درخواست می‌دهند و برندها مناطق هدف خود را انتخاب می‌کنند. الگوریتم‌های ما بهترین تطابق را بین راننده و برند ایجاد می‌کنند.</p>
+</div>
+</div>
+</div>
+<!-- Visual Asset -->
+<div class="md:col-span-5 bg-primary rounded-[2rem] overflow-hidden relative min-h-[250px]">
+<div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+<div class="absolute inset-0 flex items-center justify-center p-8">
+<img alt="" class="w-32 h-32 brightness-0 invert opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOX2OGpQes9wYyF2EFw9Dr4Vz5xSGnP1vpCxOUFYrPDmZNdAj2eHk3EWzgMpYpx-Z0Aztghs15nQlpvJJW638jCGzgznskOrZvZZIj37Om7wPfuKtL0c_YSkHpLXz3TT3GzY4FzLJo0P2dZrJ0uFT2Af9MzSmVBDyNEZcNaS1Zp5IQ0x4HEDsxPp6AfTPa-ylHJtAq0xkji2DAlHqnsLqwU559bO8LrPiwDzQG2jC8Mwpu47QV2OlzLhmevX54SBTIoEvnqVWpaUEy"/>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-white text-center p-6">
+<p class="english-font font-black text-3xl mb-2">INTELLIGENT</p>
+<p class="font-bold text-xl">زیرساخت هوشمند</p>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="md:col-span-5 bg-white p-10 rounded-[2rem] border border-outline-variant shadow-sm flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-surface-variant text-primary rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-3xl">brush</span>
+</div>
+<h3 class="text-2xl font-bold text-on-surface mb-4">۲. نصب استیکر اختصاصی</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed">تبلیغات با استفاده از متریال‌های درجه یک و بدون آسیب به رنگ خودرو، توسط تیم‌های حرفه‌ای ما در مراکز معتبر نصب می‌شوند.</p>
+</div>
+<!-- Step 3 -->
+<div class="md:col-span-7 bg-surface-container-highest p-10 rounded-[2rem] border border-outline-variant flex flex-col items-center text-center">
+  <div class="flex flex-col items-center gap-8 w-full">
+    <!-- آیکون با self-end به راست می‌رود -->
+    <div class="w-16 h-16 bg-on-surface text-white rounded-2xl flex items-center justify-center shrink-0 self-center">
+      <span class="material-symbols-outlined text-3xl">monitoring</span>
+    </div>
+    <!-- متن وسط‌چین می‌ماند -->
+    <div>
+      <h3 class="text-2xl font-bold text-on-surface mb-4">۳. ردیابی زنده و تسویه حساب</h3>
+      <p class="text-on-surface-variant text-lg leading-relaxed">سیستم GPS اختصاصی ترافیک و مسیرها را لحظه‌ای رصد می‌کند. رانندگان بر اساس پیمایش پاداش می‌گیرند و برندها گزارش‌های دقیق بازدید دریافت می‌کنند.</p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- Analytics Section -->
+<section class="bg-on-surface py-24 overflow-hidden text-white">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col lg:flex-row items-center gap-16">
+<div class="w-full lg:w-1/2 space-y-8">
+<h2 class="text-4xl md:text-5xl font-black leading-tight">شفافیت کامل در دنیای تبلیغات آفلاین</h2>
+<p class="text-white/70 text-xl leading-relaxed">ما فاصله بین بیلبوردهای سنتی و تبلیغات دیجیتال را پر کرده‌ایم. با تراکر، تبلیغات محیطی شما مانند تبلیغات گوگل قابل ردیابی و تحلیل است.</p>
+<div class="space-y-6">
+<div class="flex gap-5">
+<div class="w-12 h-12 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div>
+<h4 class="text-xl font-bold mb-2">نقشه حرارتی (Heatmap)</h4>
+<p class="text-white/60">مشاهده دقیق تراکم حضور خودروهای حامل تبلیغ شما در مناطق مختلف شهری.</p>
+</div>
+</div>
+<div class="flex gap-5">
+<div class="w-12 h-12 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div>
+<h4 class="text-xl font-bold mb-2">تخمین ایمپرشن (Impressions)</h4>
+<p class="text-white/60">محاسبه علمی تعداد افرادی که در معرض پیام تبلیغاتی شما قرار گرفته‌اند.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-1/2 relative">
+<!-- Dashboard UI Concept -->
+<section id="benefits">
+<div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl">
+<div class="flex justify-between items-center mb-10">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+<span class="english-font font-bold">LIVE CAMPAIGN</span>
+</div>
+<div class="bg-white/10 px-4 py-1 rounded-full text-xs english-font">ID: #TR-9921</div>
+</div>
+<div class="grid grid-cols-2 gap-6 mb-10">
+<div class="p-6 bg-white/5 rounded-2xl border border-white/5">
+<div class="text-white/50 text-sm mb-2">مسافت کل</div>
+<div class="text-3xl font-black english-font">48,290 <span class="text-sm font-normal opacity-50">km</span></div>
+</div>
+<div class="p-6 bg-white/5 rounded-2xl border border-white/5">
+<div class="text-white/50 text-sm mb-2">خودروهای فعال</div>
+<div class="text-3xl font-black english-font">142 <span class="text-sm font-normal opacity-50">Units</span></div>
+</div>
+</div>
+<div class="h-48 flex items-end gap-2">
+<div class="flex-1 bg-primary h-1/2 rounded-t-lg"></div>
+<div class="flex-1 bg-primary h-2/3 rounded-t-lg"></div>
+<div class="flex-1 bg-primary h-3/4 rounded-t-lg"></div>
+<div class="flex-1 bg-primary/40 h-1/3 rounded-t-lg"></div>
+<div class="flex-1 bg-primary h-full rounded-t-lg"></div>
+<div class="flex-1 bg-primary h-2/3 rounded-t-lg"></div>
+<div class="flex-1 bg-primary h-4/5 rounded-t-lg"></div>
+</div>
+</div>
+<!-- Decorative Glow -->
+<div class="absolute -top-10 -left-10 w-64 h-64 bg-primary/20 rounded-full blur-[100px] -z-10"></div>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="py-24 bg-surface" id="faq">
+<div class="max-w-3xl mx-auto px-margin-mobile">
+<h2 class="text-3xl font-black text-center mb-16">سوالات متداول</h2>
+<div class="space-y-4">
+<details class="group border border-outline-variant bg-white rounded-2xl overflow-hidden" open="">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none bg-surface-container-low group-open:bg-primary group-open:text-white transition-all">
+<span class="font-bold text-lg">آیا استیکرها به رنگ خودرو آسیب می‌زنند؟</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-6 text-on-surface-variant leading-relaxed">
+                        خیر، ما از متریال‌های تخصصی وینیل استفاده می‌کنیم که لایه‌ای محافظ در برابر اشعه UV خورشید ایجاد می‌کنند و هنگام جدا شدن هیچ ردی از چسب روی بدنه باقی نمی‌گذارند.
+                    </div>
+</details>
+<details class="group border border-outline-variant bg-white rounded-2xl overflow-hidden">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none bg-surface-container-low group-open:bg-primary group-open:text-white transition-all">
+<span class="font-bold text-lg">درآمد ماهانه رانندگان چقدر است؟</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-6 text-on-surface-variant leading-relaxed">
+                        درآمد بر اساس سه فاکتور محاسبه می‌شود: مسافت پیموده شده، ساعات حضور در خیابان و لوکیشن‌های تردد. مناطق پرتردد شهر ضریب درآمدی بالاتری دارند.
+                    </div>
+</details>
+<details class="group border border-outline-variant bg-white rounded-2xl overflow-hidden">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none bg-surface-container-low group-open:bg-primary group-open:text-white transition-all">
+<span class="font-bold text-lg">حداقل تعداد خودرو برای شروع یک کمپین چقدر است؟</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-6 text-on-surface-variant leading-relaxed">
+                        برای ایجاد اثربخشی حداقلی، ما پیشنهاد می‌کنیم کمپین خود را با حداقل ۱۰ خودرو شروع کنید. با این حال پلتفرم تراکر انعطاف‌پذیری لازم برای کمپین‌های آزمایشی کوچک را نیز دارد.
+                    </div>
+</details>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant pt-20 pb-10">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 mb-4 justify-self-start md:justify-self-auto">
+<span class="english-font font-black text-lg text-primary">Trakr</span>
+</div>
+<p class="text-on-surface-variant leading-relaxed mb-3">اولین پلتفرم هوشمند تبلیغات متحرک در ایران که با ترکیب تکنولوژی و لجستیک، ارزش افزوده‌ای دوطرفه برای رانندگان و برندها خلق می‌کند.</p>
+<!-- <a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#"><span class="material-symbols-outlined">public</span></a> -->
+<div class="flex gap-3 mt-0">  
+<!-- بله (اندازه w-8 h-8) -->
+<a href="https://web.bale.ai/ble.ir/join/7BQQSsTgWE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 transition-all duration-200 group relative" aria-label="Bale">
+<img src="assets/images/bale_logo_white.svg" alt="Bale" class="w-8 h-8 object-contain transition-all duration-200 group-hover:opacity-0 absolute" style="filter: brightness(0) saturate(100%) invert(69%) sepia(8%) saturate(343%) hue-rotate(182deg) brightness(92%) contrast(89%);">
+<img src="assets/images/bale_logo_color.svg" alt="Bale" class="w-8 h-8 object-contain transition-opacity duration-200 opacity-0 group-hover:opacity-100 absolute"></a>
+<!-- لینکدین (text-3xl) -->
+<a href="https://www.linkedin.com/company/trakr_ir" target="_blank" class="text-gray-400 transition-colors duration-200 hover:text-blue-600" aria-label="LinkedIn"><i class="fab fa-linkedin-in text-3xl"></i></a>
+<!-- تلگرام (text-3xl) -->
+<a href="https://t.me/trakr_ir" target="_blank" rel="noopener noreferrer" class="text-gray-400 transition-colors duration-200 hover:text-blue-500" aria-label="Telegram"><i class="fab fa-telegram-plane text-3xl"></i></a>
+<!-- اینستاگرام (text-3xl) -->
+<a href="https://www.instagram.com/magnetech.info?igsh=dmxqbTdkNnNtNv&utm_source=qr" target="_blank" class="text-gray-400 transition-colors duration-200 hover:text-pink-500" aria-label="Instagram"><i class="fab fa-instagram text-3xl"></i></a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-bold text-on-surface text-lg">دسترسی سریع</h5>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#how-it-works">چطور کار می‌کند؟</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#benefits">مزایای همکاری</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">پنل رانندگان</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">پنل تبلیغ‌دهندگان</a>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-bold text-on-surface text-lg">قوانین و مقررات</h5>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">حریم خصوصی</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">شرایط استفاده</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">سوالات متداول</a>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-bold text-on-surface text-lg">تماس با ما</h5>
+<p class="text-on-surface-variant">تهران، خیابان ولیعصر، ساعی یکم، برج گلرنگ</p>
+<p class="text-on-surface english-font font-bold" dir="ltr" style="display: flex; align-items: flex-end; justify-content: flex-end; padding-left: 40px;">۰۲۱-۹۱۰۷۱۹۷۹ تلفن</p>
+<p class="text-on-surface-variant english-font font-medium" dir="ltr" style="display: flex; align-items: flex-end; justify-content: flex-end; padding-left: 40px;">support@trakr.ir ایمیل</p>
+</div>
+</div>
+<div class="pt-10 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-6 text-on-surface-variant text-sm">
+<p>&copy; 2026 تمامی حقوق برای پلتفرم هوشمند ترکر محفوظ است.</p>
+<div class="english-font font-medium" style="display: flex; align-items: flex-start; justify-content: space-between;">
+<span class="text-primary font-black" style="padding-left: 4px;"">Trakr</span>
+<span>| ADVERTISING NETWORK</span>
+</div>
+</div>
+</div>
+</footer>
+</main>
+<script>
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('mobile-menu-overlay');
+        const isClosed = menu.classList.contains('translate-x-full');
+
+        if (isClosed) {
+            menu.classList.remove('translate-x-full');
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            overlay.classList.add('opacity-100');
+            document.body.style.overflow = 'hidden';
+        } else {
+            menu.classList.add('translate-x-full');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            overlay.classList.remove('opacity-100');
+            document.body.style.overflow = '';
+        }
+    }
+    
+    // Smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+                // Close menu if mobile
+                const menu = document.getElementById('mobile-menu');
+                if (!menu.classList.contains('translate-x-full')) {
+                    toggleMobileMenu();
+                }
+            }
+        });
+    });
+</script>
+</body></html>
